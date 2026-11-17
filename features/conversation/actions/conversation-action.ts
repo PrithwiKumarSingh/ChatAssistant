@@ -15,7 +15,7 @@ export   type conversationListItem = {
 }
 
 
-async function assertOwnsConversation(conversationId: string, userId: string){
+export async function assertOwnsConversation(conversationId: string, userId: string){
 
     const conversation = await prisma.conversation.findFirst({
         where : {id : conversationId, userId : userId}
@@ -29,7 +29,7 @@ async function assertOwnsConversation(conversationId: string, userId: string){
 }
 
 
-async function listConversations() {
+export async function listConversations() {
     const user = await requireUser();
 
     return prisma.conversation.findMany({
@@ -47,7 +47,7 @@ async function listConversations() {
     })
 }
 
-async function createConversation(title = "New Chat") {
+export async function createConversation(title = "New Chat") {
     const user = await requireUser();
 
     return prisma.conversation.create({
@@ -59,7 +59,7 @@ async function createConversation(title = "New Chat") {
     
 }
 
-async function deleteConversation(conversationId:string) {
+export async function deleteConversation(conversationId:string) {
     const user = await requireUser();
     await assertOwnsConversation(conversationId, user.id);
 
@@ -71,7 +71,7 @@ async function deleteConversation(conversationId:string) {
     return {id: conversationId}; 
 }
 
-async function updateConversation(
+export async function updateConversation(
     conversationId : string, 
     data: {title? : string, isPinned?: boolean, isArchived?: boolean}
 ) {
