@@ -13,7 +13,7 @@ interface dataTypes {
 
 export default function Home() {
   const {isLoading, error, data} = useQuery({
-    queryKey: ["data"],
+    queryKey: ["prithwi"],
     queryFn: async ()=>{
       const res = await fetch("https://jsonplaceholder.typicode.com/todos");
       const data = await res.json()
